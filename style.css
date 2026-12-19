@@ -207,11 +207,37 @@ button:disabled {
 
 .mac-karti strong {
     font-size: 18px;
-    background-color: #842633;
-    color: #ffd16a;
-    padding: 10px 20px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+}
+
+.kazanan-skor,
+.kaybeden-skor,
+.esit-skor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
     border-radius: 6px;
-    white-space: nowrap;
+    color: white;
+    font-weight: bold;
+}
+
+.kazanan-skor {
+    background-color: #218c4b;
+}
+
+.kaybeden-skor {
+    background-color: #c32d39;
+}
+
+.esit-skor {
+    background-color: #858792;
 }
 
 .mac-karti button {

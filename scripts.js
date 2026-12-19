@@ -299,7 +299,15 @@ function macGecmisiniGoster() {
     <span>${evTakim.isim}</span>
 </div>
 
-                <strong>${mac.evGol} - ${mac.depGol}</strong>
+                <strong>
+    <span class="${mac.evGol > mac.depGol ? 'kazanan-skor' : mac.evGol < mac.depGol ? 'kaybeden-skor' : 'esit-skor'}">
+        ${mac.evGol}
+    </span>
+    -
+    <span class="${mac.depGol > mac.evGol ? 'kazanan-skor' : mac.depGol < mac.evGol ? 'kaybeden-skor' : 'esit-skor'}">
+        ${mac.depGol}
+    </span>
+</strong>
 
                 <div class="mac-dep-takim">
     <span>${depTakim.isim}</span>
