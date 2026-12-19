@@ -6,26 +6,28 @@
 }
 
 body {
-    background-color: #25272e;
-    color: #eeeeee;
+    background: linear-gradient(135deg, #290e19, #39131d);
+    min-height: 100vh;
+    color: #fff4e6;
     font-family: Arial, sans-serif;
     padding: 30px;
 }
 
 header {
     margin-bottom: 35px;
-    border-bottom: 1px solid #41434d;
+    border-bottom: 1px solid #794032;
     padding-bottom: 20px;
 }
 
 header h1 {
     font-size: 36px;
     letter-spacing: 2px;
-    color: #ffffff;
+    color: #ffcc59;
+    text-shadow: 0 0 20px rgba(255, 204, 89, 0.15);
 }
 
 header p {
-    color: #a9abb5;
+    color: #e5b7a2;
     margin-top: 10px;
 }
 
@@ -37,15 +39,17 @@ main {
 h2 {
     font-size: 22px;
     margin-bottom: 20px;
-    color: #ffffff;
+    color: #ffd16a;
 }
 
 .puan-durumu {
-    background-color: #2d3038;
+    background-color: #481925;
     padding: 25px;
     border-radius: 12px;
     overflow-x: auto;
     margin-bottom: 30px;
+    border: 1px solid #74333a;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 table {
@@ -56,15 +60,15 @@ table {
 }
 
 th {
-    color: #aeb1bb;
+    color: #e6ba8d;
     font-weight: normal;
     padding: 15px 10px;
-    border-bottom: 1px solid #484b55;
+    border-bottom: 1px solid #794032;
 }
 
 td {
     padding: 18px 10px;
-    border-bottom: 1px solid #41434d;
+    border-bottom: 1px solid #663039;
     font-weight: bold;
 }
 
@@ -73,47 +77,72 @@ td:nth-child(2) {
     text-align: left;
 }
 
+tbody tr {
+    transition: background-color 0.2s;
+}
+
 tbody tr:hover {
-    background-color: #383b45;
+    background-color: #632331;
+}
+
+/* Lider takım */
+
+tbody tr:first-child td:first-child {
+    color: #ffcc59;
 }
 
 .mac-ekle,
 .mac-gecmisi {
-    background-color: #2d3038;
+    background-color: #481925;
     padding: 25px;
     border-radius: 12px;
     margin-bottom: 25px;
+    border: 1px solid #74333a;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 label {
     display: inline-block;
-    color: #bfc1ca;
+    color: #e5b7a2;
     margin: 10px 5px;
 }
 
 input,
 select {
-    background-color: #202229;
-    color: white;
-    border: 1px solid #50535e;
+    background-color: #30101a;
+    color: #fff4e6;
+    border: 1px solid #794032;
     padding: 10px;
     border-radius: 6px;
     margin: 5px;
 }
 
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #ffcc59;
+}
+
 button {
-    background-color: #299b59;
+    background: linear-gradient(135deg, #b52b35, #8e202c);
     color: white;
-    border: none;
+    border: 1px solid #d34b45;
     padding: 11px 20px;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
     margin: 5px;
+    transition: 0.2s;
 }
 
 button:hover {
-    background-color: #207c47;
+    background: #d23b42;
+    box-shadow: 0 0 12px rgba(210, 59, 66, 0.3);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /* Son 5 maç göstergeleri */
@@ -148,16 +177,20 @@ button:hover {
     background-color: #e04444;
 }
 
-/* Takım ve maç geçmişi */
+/* Takım isimleri ve puanlar */
 
 .takim-ismi {
     font-weight: bold;
+    color: #fff4e6;
 }
 
 .puan {
     font-weight: bold;
-    color: white;
+    color: #ffcc59;
+    font-size: 17px;
 }
+
+/* Maç geçmişi */
 
 .mac-karti {
     display: flex;
@@ -165,12 +198,20 @@ button:hover {
     justify-content: space-between;
     gap: 15px;
     padding: 15px;
-    border-bottom: 1px solid #41434d;
-    color: white;
+    margin-bottom: 10px;
+    background-color: #39131d;
+    border: 1px solid #663039;
+    border-radius: 8px;
+    color: #fff4e6;
 }
 
 .mac-karti strong {
     font-size: 18px;
+    background-color: #842633;
+    color: #ffd16a;
+    padding: 10px 20px;
+    border-radius: 6px;
+    white-space: nowrap;
 }
 
 .mac-karti button {
@@ -179,4 +220,140 @@ button:hover {
 
 .mac-karti button:hover {
     background-color: #a52e2e;
+}
+
+/* Yönetici giriş alanı */
+
+#yoneticiGiris {
+    background: linear-gradient(135deg, #b52b35, #8e202c);
+}
+
+#girisFormu {
+    margin-top: 15px;
+}
+
+/* Giriş yapılmadığında maç ekleme kutusunu gizle */
+
+.mac-ekle:has(#macEkle[hidden]) {
+    display: none;
+}
+
+/* Gizli elemanların görünmesini engelle */
+
+[hidden] {
+    display: none !important;
+}
+
+/* Telefon uyumluluğu */
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .puan-durumu,
+    .mac-ekle,
+    .mac-gecmisi {
+        padding: 15px;
+    }
+
+    .mac-karti {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .mac-karti strong {
+        padding: 8px 12px;
+    }
+}
+.mac-karti {
+    display: grid;
+    grid-template-columns: 1fr 110px 1fr 70px;
+    align-items: center;
+    gap: 15px;
+}
+
+.mac-karti strong {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+}
+
+.mac-karti span:first-child {
+    text-align: left;
+}
+
+.mac-karti span:nth-child(3) {
+    text-align: right;
+}
+
+.mac-karti button {
+    justify-self: end;
+}
+.takim-bilgi {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.takim-logo {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+.mac-ev-takim,
+.mac-dep-takim {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mac-dep-takim {
+    justify-content: flex-end;
+}
+
+.mac-karti .takim-logo {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+header {
+    position: relative;
+    padding-right: 200px;
+}
+
+.yonetici-alani {
+    position: absolute;
+    top: 0;
+    right: 0;
+    text-align: right;
+    z-index: 10;
+}
+
+#girisFormu {
+    background-color: #481925;
+    border: 1px solid #794032;
+    border-radius: 12px;
+    padding: 15px;
+    width: 260px;
+}
+
+#girisFormu input {
+    width: 95%;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding-right: 0;
+    }
+
+    .yonetici-alani {
+        position: static;
+        margin-top: 15px;
+    }
 }

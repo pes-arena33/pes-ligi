@@ -13,9 +13,9 @@ let yonetici = false;
 let maclar = [];
 
 const takimlar = [
-    { id: "Ilker", isim: "İlker" },
-    { id: "Besekrem", isim: "Besekrem" },
-    { id: "Batus", isim: "Batuş" }
+    { id: "Ilker", isim: "İlker", logo: "logos/ilker.webp" },
+    { id: "Besekrem", isim: "Besekrem", logo: "logos/besekrem.webp" },
+    { id: "Batus", isim: "Batuş", logo: "logos/batus.webp" }
 ];
 
 const puanTablosu = document.getElementById("puanTablosu");
@@ -25,10 +25,7 @@ const macListesi = document.getElementById("macListesi");
 
 const girisAlani = document.createElement("div");
 
-girisAlani.style.cssText = `
-    padding: 15px;
-    text-align: center;
-`;
+girisAlani.className = "yonetici-alani";
 
 girisAlani.innerHTML = `
     <button id="yoneticiGiris">Yönetici Girişi</button>
@@ -42,7 +39,7 @@ girisAlani.innerHTML = `
     <button id="cikisYap" hidden>Çıkış Yap</button>
 `;
 
-document.body.prepend(girisAlani);
+document.querySelector("header").appendChild(girisAlani);
 
 document.getElementById("yoneticiGiris").onclick = () => {
     const form = document.getElementById("girisFormu");
@@ -258,7 +255,12 @@ function tabloyuGoster() {
         puanTablosu.innerHTML += `
             <tr>
                 <td>${index + 1}</td>
-                <td class="takim-ismi">${takim.isim}</td>
+                <td class="takim-ismi">
+    <div class="takim-bilgi">
+        <img class="takim-logo" src="${takimlar.find(t => t.id === takim.id).logo}" alt="">
+        <span>${takim.isim}</span>
+    </div>
+</td>
                 <td>${takim.oynanan}</td>
                 <td>${takim.galibiyet}</td>
                 <td>${takim.beraberlik}</td>
@@ -292,11 +294,17 @@ function macGecmisiniGoster() {
         macListesi.innerHTML += `
             <div class="mac-karti">
 
-                <span>${evTakim.isim}</span>
+                <div class="mac-ev-takim">
+    <img class="takim-logo" src="${evTakim.logo}" alt="">
+    <span>${evTakim.isim}</span>
+</div>
 
                 <strong>${mac.evGol} - ${mac.depGol}</strong>
 
-                <span>${depTakim.isim}</span>
+                <div class="mac-dep-takim">
+    <span>${depTakim.isim}</span>
+    <img class="takim-logo" src="${depTakim.logo}" alt="">
+</div>
 
                 ${yonetici
                     ? `<button onclick="macSil('${mac.id}')">Sil</button>`

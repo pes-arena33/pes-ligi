@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <path d="M10 6 H90 V48 Q90 75 50 96 Q10 75 10 48 Z"
+          fill="#842633"
+          stroke="#ffcc59"
+          stroke-width="4"/>
+    <text x="50" y="57"
+          text-anchor="middle"
+          fill="#ffcc59"
+          font-family="Arial"
+          font-size="32"
+          font-weight="bold">PL</text>
+</svg>
