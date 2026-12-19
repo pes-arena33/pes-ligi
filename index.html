@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bizim Ligimiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>PES LİGİ</h1>
+        <p>Sezon 2026 / 2027</p>
+    </header>
+
+    <main>
+
+        <section class="puan-durumu">
+            <h2>PUAN DURUMU</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Takım</th>
+                        <th>OM</th>
+                        <th>G</th>
+                        <th>B</th>
+                        <th>M</th>
+                        <th>AG</th>
+                        <th>YG</th>
+                        <th>AV</th>
+                        <th>P</th>
+                        <th>Son 5</th>
+                    </tr>
+                </thead>
+
+                <tbody id="puanTablosu">
+                    <!-- Takımlar JavaScript ile eklenecek -->
+                </tbody>
+            </table>
+        </section>
+
+        <section class="mac-ekle">
+            <h2>MAÇ SONUCU GİR</h2>
+
+            <label>Ev Sahibi</label>
+            <select id="evSahibi">
+                <option value="Ilker">İlker</option>
+                <option value="Besekrem">Besekrem</option>
+                <option value="Batus">Batuş</option>
+            </select>
+
+            <label>Ev Sahibi Gol</label>
+            <input type="number" id="evGol" min="0">
+
+            <label>Deplasman Gol</label>
+            <input type="number" id="depGol" min="0">
+
+            <label>Deplasman</label>
+            <select id="deplasman">
+                <option value="Batus">Batuş</option>
+                <option value="Besekrem">Besekrem</option>
+                <option value="Ilker">İlker</option>
+            </select>
+
+            <button id="macEkle">Maçı Kaydet</button>
+        </section>
+
+        <section class="mac-gecmisi">
+            <h2>MAÇ GEÇMİŞİ</h2>
+            <div id="macListesi"></div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="scripts.js"></script> 
+</body>
+</html>
